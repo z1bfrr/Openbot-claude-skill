@@ -1,0 +1,24 @@
+[package]
+name = "openbot-mcp"
+version = "0.1.0"
+edition = "2021"
+description = "OpenBot MCP Server - Main entry point"
+
+[[bin]]
+name = "openbot"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "tracing"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true, features = ["derive", "env"] }
+openbot-core = { path = "../openbot-core" }
+openbot-plugin-code = { path = "../openbot-plugin-code" }
+openbot-plugin-browser = { path = "../openbot-plugin-browser" }
+openbot-plugin-workflow = { path = "../openbot-plugin-workflow" }
+openbot-plugin-api = { path = "../openbot-plugin-api" }

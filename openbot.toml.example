@@ -1,0 +1,33 @@
+# OpenBot Configuration
+# Copy to openbot.toml in project root or ~/.config/openbot/config.toml
+
+[server]
+port = 3000
+transport = "stdio"  # stdio, http, websocket
+
+[plugins.code]
+enabled = true
+workspace_path = "."  # relative to config file or absolute
+
+[plugins.browser]
+enabled = true
+headless = true
+max_sessions = 10
+session_timeout_ms = 300000
+default_timeout_ms = 30000
+# download_path = "./downloads"
+# proxy = "http://proxy:8080"
+
+[plugins.workflow]
+enabled = true
+max_concurrent_workflows = 4
+max_concurrent_tasks = 10
+default_timeout_ms = 300000
+database_url = "sqlite:workflows.db"
+enable_scheduler = true
+history_retention_days = 30
+
+# [plugins.trading]
+# enabled = false
+# paper_trading = true
+# default_exchange = "binance"

@@ -1,0 +1,23 @@
+[package]
+name = "openbot-plugin-browser"
+version = "0.1.0"
+edition = "2021"
+description = "OpenBot browser automation plugin: navigate, click, scrape, screenshot, PDF"
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "tracing"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+rmcp = { workspace = true }
+openbot-plugin-api = { path = "../openbot-plugin-api" }
+
+# Browser automation
+headless_chrome = { version = "0.12", features = ["serde"] }
+fantoccini = { version = "0.11", features = ["serde"] }
+url = "2.5"
+base64 = { version = "0.22", features = ["serde"] }
+image = { version = "0.25", features = ["png", "jpeg"] }
